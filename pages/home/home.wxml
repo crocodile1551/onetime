@@ -1,0 +1,35 @@
+<view class="container" style="padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh;">
+
+<!-- 情况1：未登录 -->
+<block wx:if="{{!hasLogin}}">
+  <button type="primary" bindtap="onLogin" style="margin-bottom: 20px;">
+    点击模拟登录 (普通用户)
+  </button>
+  <button type="default" bindtap="onLoginAsAdmin">
+    点击模拟登录 (管理员)
+  </button>
+</block>
+
+<!-- 情况2：已登录 -->
+<block wx:else>
+  <!-- 欢迎语 -->
+  <view style="margin-bottom: 30px; text-align: center;">
+    <text style="font-size: 18px;">欢迎回来，{{userInfo.nickName}}</text>
+    
+    <!-- 👇👇👇 重点在这里：只有 role 为 admin 时才显示 👇👇👇 -->
+    <view wx:if="{{userInfo.role === 'admin'}}" style="margin-top: 10px;">
+      <text style="color: red; border: 1px solid red; padding: 2px 8px; border-radius: 4px;">管理员身份</text>
+    </view>
+  </view>
+
+  <!-- 管理员专属功能入口 -->
+  <view wx:if="{{userInfo.role === 'admin'}}" style="width: 100%;">
+    <button type="warn" bindtap="goToAdminPage">进入后台管理系统</button>
+  </view>
+
+  <!-- 普通用户也能看到的通用功能 -->
+  <view style="width: 100%; margin-top: 20px;">
+    <button type="default" bindtap="onLogout">退出登录</button>
+  </view>
+</block>
+</view>
